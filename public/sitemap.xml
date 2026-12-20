@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://pritfolio.vercel.app/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/projects</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/projects/blip</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/projects/searchmind</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/projects/redforge</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/projects/codeguard</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/projects/kyren</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/projects/kemlang</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/experience</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/process</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/resume</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://pritfolio.vercel.app/contact</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+</urlset>

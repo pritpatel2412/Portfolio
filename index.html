@@ -1,14 +1,253 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/assets/logo1-removebg-preview.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="/src/styles.css" rel="stylesheet">
-    <title>Prit Patel</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b2560'/%3E%3Cpath d='M16 6l6 12-6 8-6-8z' fill='%23f6f2e9'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%231b2560'/%3E%3C/svg%3E"
+    />
+    <title>Prit Patel — AI Product Builder &amp; Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="Prit Patel is an AI product builder and full-stack engineer (B.Tech CSE, CHARUSAT 9.71 GPA, AI Developer Intern at StayChat AI). Creator of Blip, SearchMind API, RedForge, CodeGuard, Kyren &amp; KemLang, with 18 merged external open-source PRs across 90k+ stars."
+    />
+    <meta
+      name="keywords"
+      content="Prit Patel, pritpatel2412, AI Developer Intern, Full-Stack Engineer, AI Agents, RAG, LangChain, LangGraph, FastAPI, TypeScript, React, Blip, SearchMind API, RedForge, CodeGuard, Kyren, KemLang, Open Source, CHARUSAT University, Anand Gujarat India"
+    />
+    <meta name="author" content="Prit Patel" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#f6f2e9" />
+    <meta name="geo.region" content="IN-GJ" />
+    <meta name="geo.placename" content="Anand, Gujarat, India" />
+    <link rel="canonical" href="https://pritfolio.vercel.app/" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Prit Patel Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://pritfolio.vercel.app/" />
+    <meta property="og:title" content="Prit Patel — AI Product Builder &amp; Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="A photo-real fountain pen writes my portfolio live as you scroll. AI agents, security tooling, Blip, SearchMind API, and 18 merged open-source PRs across 90k+ GitHub stars."
+    />
+    <meta property="og:image" content="https://pritfolio.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Prit Patel handwritten fountain-pen portfolio preview" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prit Patel — AI Product Builder &amp; Full-Stack Engineer" />
+    <meta
+      name="twitter:description"
+      content="I turn 'what if' into live links. AI agents, resilient backends, Blip, SearchMind API, and 18 merged OSS PRs."
+    />
+    <meta name="twitter:image" content="https://pritfolio.vercel.app/og.png" />
+
+    <!-- Structured Data: SEO + AEO + GEO (@graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://pritfolio.vercel.app/#person",
+            "name": "Prit Patel",
+            "alternateName": ["pritpatel2412", "prit"],
+            "url": "https://pritfolio.vercel.app/",
+            "image": "https://pritfolio.vercel.app/og.png",
+            "email": "mailto:pritptl2412@gmail.com",
+            "telephone": "+91-6353769515",
+            "jobTitle": "AI Product Builder & Full-Stack Engineer",
+            "description": "Final-year B.Tech Computer Science & Engineering student at CHARUSAT University (9.71/10 CGPA) and AI Developer Intern at StayChat AI building LLM agents, guardrails, RAG pipelines, security tools, and open-source software.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Anand",
+              "addressRegion": "Gujarat",
+              "addressCountry": "IN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "CHARUSAT University (CSPIT)"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "StayChat AI"
+            },
+            "knowsAbout": [
+              "Agentic AI",
+              "LLM Guardrails",
+              "Retrieval-Augmented Generation (RAG)",
+              "FastAPI",
+              "Python",
+              "TypeScript",
+              "React",
+              "Next.js",
+              "Electron",
+              "Security Tooling",
+              "Open Source Software",
+              "Compiler Design"
+            ],
+            "sameAs": [
+              "https://github.com/pritpatel2412",
+              "https://www.linkedin.com/in/prit-patel-904272307",
+              "https://www.instagram.com/prit__2412/",
+              "https://leetcode.com/u/prit__2412/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://pritfolio.vercel.app/#website",
+            "url": "https://pritfolio.vercel.app/",
+            "name": "Prit Patel — Handwritten Portfolio",
+            "author": { "@id": "https://pritfolio.vercel.app/#person" },
+            "description": "Interactive fountain-pen portfolio showcasing Prit Patel's AI products, full-stack engineering, open-source contributions, process, and résumé."
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://pritfolio.vercel.app/#profile",
+            "url": "https://pritfolio.vercel.app/",
+            "mainEntity": { "@id": "https://pritfolio.vercel.app/#person" },
+            "about": { "@id": "https://pritfolio.vercel.app/#person" }
+          },
+          {
+            "@type": "ItemList",
+            "name": "Featured Software Projects by Prit Patel",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Blip",
+                  "url": "https://meetblip.vercel.app",
+                  "codeRepository": "https://github.com/pritpatel2412/Blip",
+                  "applicationCategory": "ProductivityApplication",
+                  "operatingSystem": "Windows 11",
+                  "description": "Free open-source (MIT) local-first Windows desktop pixel pet that tracks focus with RAM-only screenshots and nightly recaps."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "SearchMind API",
+                  "url": "https://search-mind-api.vercel.app",
+                  "codeRepository": "https://github.com/pritpatel2412/SearchMind-API",
+                  "applicationCategory": "DeveloperApplication",
+                  "description": "Open-source Tavily alternative for AI agents with Brave/SerpAPI failover, Playwright JS extraction, and two-tier Redis caching."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "RedForge",
+                  "url": "https://redforgex.vercel.app",
+                  "codeRepository": "https://github.com/pritpatel2412/RedForge",
+                  "applicationCategory": "SecurityApplication",
+                  "description": "Autonomous web security orchestration platform running 11 parallel HTTP probing modules and attack-chain verification."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "CodeGuard",
+                  "url": "https://trycodeguard.vercel.app",
+                  "codeRepository": "https://github.com/pritpatel2412/CodeGuard",
+                  "applicationCategory": "SecurityApplication",
+                  "description": "Automated pull-request risk analysis and AI code security review with Policy-as-Prompt rules and cross-file taint checks."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Kyren",
+                  "url": "https://kyren.vercel.app/",
+                  "codeRepository": "https://github.com/Vandan-726/Kyren",
+                  "applicationCategory": "EducationalApplication",
+                  "description": "AI-native learning OS with automated course generation, 30 fps in-browser MediaPipe proctoring, and RAG doubt resolution."
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "KemLang",
+                  "url": "https://kemlang.vercel.app/",
+                  "codeRepository": "https://github.com/pritpatel2412/kemlang",
+                  "applicationCategory": "DeveloperApplication",
+                  "description": "Gujarati-inspired programming language with a handwritten recursive-descent AST parser, CLI, web playground, and VS Code extension."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Who is Prit Patel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Prit Patel (pritpatel2412) is an AI product builder and full-stack engineer based in Anand, Gujarat, India. He is a final-year B.Tech CSE student at CHARUSAT University (9.71/10 CGPA) and an AI Developer Intern at StayChat AI building WhatsApp hotel-booking agents and deterministic LLM guardrails."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are Prit Patel's top projects?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "His flagship projects include Blip (local-first MIT Windows pixel pet for focus), SearchMind API (open-source Tavily alternative for AI agents), RedForge (autonomous security orchestration with 11 parallel HTTP probes), CodeGuard (AI PR security reviewer), Kyren (AI learning OS with MediaPipe proctoring), and KemLang (Gujarati-inspired programming language)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which open-source repositories has Prit Patel contributed to?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Prit Patel has 18 merged external pull requests across repositories totaling over 90,000 GitHub stars, including topoteretes/cognee (34.1k stars, PR #3457), milind-soni/OpenMausBot (32.9k stars, 5 merged PRs), StarTrail-org/LEANN (13.9k stars, 2 merged PRs), jxxghp/MoviePilot (12.3k stars, PR #7996), and shd101wyy/crossnote (PR #726)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I contact or hire Prit Patel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can email pritptl2412@gmail.com, message him on WhatsApp at +91 6353769515, or connect via LinkedIn (linkedin.com/in/prit-patel-904272307) and Instagram (@prit__2412). His résumé is available at https://pritfolio.vercel.app/resume."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
