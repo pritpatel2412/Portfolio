@@ -1,0 +1,30 @@
+{
+  "pen": {
+    "width": 384,
+    "height": 388,
+    "nibTip": {
+      "x": 4.8,
+      "y": 381.6
+    },
+    "axisAngleFromVerticalDeg": 44.5,
+    "axisAngleDeg": -45.5
+  },
+  "bottle": {
+    "width": 318,
+    "height": 375,
+    "mouth": {
+      "cx": 155.9,
+      "cy": 82.1,
+      "rx": 48.0,
+      "ry": 14.5
+    }
+  },
+  "cap": {
+    "width": 296,
+    "height": 299
+  },
+  "seal": {
+    "width": 299,
+    "height": 300
+  }
+}
