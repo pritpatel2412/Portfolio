@@ -1,0 +1,15 @@
+{
+  "name": "Prit Patel — AI Product Builder & Full-Stack Engineer",
+  "short_name": "Prit Patel",
+  "description": "Interactive 8-world portfolio of Prit Patel showcasing AI agents, security tooling, Blip, SearchMind API, RedForge, CodeGuard, Kyren, KemLang, and 18 merged open-source PRs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0908",
+  "theme_color": "#0A0908",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/favicon-48x48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
