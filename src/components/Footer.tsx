@@ -4,13 +4,19 @@ import { WORLDS } from '../data/themes';
 import { useInk } from '../context/InkContext';
 
 export function Footer() {
-  const { theme } = useInk();
+  const { theme, inkIndex, ink } = useInk();
   const cfg = WORLDS[theme];
+  const tinted = inkIndex > 0;
+  // Keep links readable if user picks the navy sheet on Plane's navy footer
+  const footerLinkTint = theme === 'plane' && ink.toLowerCase() === '#1f2a44' ? '#dce8f5' : ink;
 
   return (
-    <footer>
-      <span>© {ME.name} · {cfg.footerLeft}</span>
-      <div style={{ display: 'flex', gap: '18px', alignItems: 'center', flexWrap: 'wrap' }}>
+    <footer
+      className={tinted ? 'footer-is-tinted' : undefined}
+      style={tinted ? ({ '--footer-link-color': footerLinkTint } as React.CSSProperties) : undefined}
+    >
+      <span className="footer-copy">© {ME.name} · {cfg.footerLeft}</span>
+      <div className="footer-links">
         <Link to="/process">process</Link>
         <Link to="/projects">projects</Link>
         <Link to="/experience">experience</Link>
