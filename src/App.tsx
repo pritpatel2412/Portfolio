@@ -4,6 +4,7 @@ import { InkProvider } from './context/InkContext';
 import { PaperGrain } from './components/PaperGrain';
 import { Nav } from './components/Nav';
 import { FountainPen } from './components/FountainPen';
+import { WorldFX } from './components/WorldFX';
 import { PageTurnOverlay } from './components/PageTurnOverlay';
 import { MarginNotes } from './components/MarginNotes';
 import { DeskToolbar } from './components/DeskToolbar';
@@ -42,6 +43,7 @@ export function App() {
         <Nav />
         <PageTurnOverlay />
         <MarginNotes />
+        <WorldFX />
         <FountainPen />
         <DeskToolbar />
         <NotebookIndex />
