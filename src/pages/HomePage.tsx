@@ -11,7 +11,16 @@ import {
   STEPS,
 } from '../data/portfolio';
 import { useInk } from '../context/InkContext';
-import { playNibScratch } from '../lib/inkAudio';
+import { WORLDS } from '../data/themes';
+import { playCapClick, playNibScratch } from '../lib/inkAudio';
+import {
+  createFireflies,
+  drawFireflyWord,
+  drawNeonWord,
+  drawSatinWord,
+  drawSmokeWord,
+  type Firefly,
+} from '../lib/worldHero';
 import {
   PORTFOLIO_RAW,
   PORTFOLIO_STROKES,
@@ -33,6 +42,7 @@ import {
   type TextLineInfo,
 } from '../lib/inkMath';
 import { InkBottle } from '../components/InkBottle';
+import { PlaneSkyBackdrop } from '../components/WorldFX';
 import { WriteText } from '../components/WriteText';
 import { WorkCard } from '../components/WorkCard';
 import { ScrollInkCanvas, type TimelineBuilder } from '../components/ScrollInkCanvas';
@@ -47,7 +57,7 @@ interface DoodleStroke {
 }
 
 export function HomePage() {
-  const { inkRef, soundRef, reducedMotion, penStateRef, dipActiveRef, penCapped, togglePenCap, setNavVisible } = useInk();
+  const { theme, themeRef, ink, inkRef, soundRef, reducedMotion, penStateRef, dipActiveRef, penCapped, togglePenCap, setNavVisible } = useInk();
   const [introDone, setIntroDone] = useState(reducedMotion);
   const [hasDoodle, setHasDoodle] = useState(false);
 
@@ -62,26 +72,47 @@ export function HomePage() {
   const heroHoverRef = useRef(false);
   const heroDrawRef = useRef(false);
   const heroPointerRef = useRef({ x: 0, y: 0 });
+  const canvasPointerRef = useRef({ x: 0, y: 0, active: false });
+  const firefliesRef = useRef<Firefly[] | null>(null);
   const doodlesRef = useRef<DoodleStroke[]>([]);
   const activeDoodleRef = useRef<DoodleStroke | null>(null);
+  const worldCfg = WORLDS[theme];
 
-  const renderPortfolioWord = useCallback(() => {
+  const renderPortfolioWord = useCallback((timeSec = performance.now() / 1000) => {
     const canvas = pCanvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const w = canvas.width;
     const h = canvas.height;
+    const pr = strokeProgRef.current;
+    const sc = strokeColorsRef.current;
+    const curT = themeRef.current;
+    if (curT === 'thread') {
+      drawSatinWord(ctx, w, h, pr, sc);
+      return;
+    }
+    if (curT === 'neon') {
+      drawNeonWord(ctx, w, h, pr, sc, timeSec);
+      return;
+    }
+    if (curT === 'plane') {
+      drawSmokeWord(ctx, w, h, pr, timeSec);
+      return;
+    }
+    if (curT === 'lantern') {
+      if (!firefliesRef.current) firefliesRef.current = createFireflies();
+      drawFireflyWord(ctx, w, h, firefliesRef.current, pr, sc.main, canvasPointerRef.current, timeSec, reducedMotion);
+      return;
+    }
     ctx.clearRect(0, 0, w, h);
     const sx = w / 760;
     const sy = h / 300;
-    const pr = strokeProgRef.current;
-    const sc = strokeColorsRef.current;
     drawTimedStroke(ctx, PORTFOLIO_STROKES.main, pr.main, 13, sc.main, sx, sy, true);
     drawTimedStroke(ctx, PORTFOLIO_STROKES.cross, pr.cross, 10, sc.cross, sx, sy, true);
     drawTimedStroke(ctx, PORTFOLIO_STROKES.dot, pr.dot, 10, sc.dot, sx, sy, false);
     drawTimedStroke(ctx, PORTFOLIO_STROKES.swoosh, pr.swoosh, 5, sc.swoosh, sx, sy, true);
-  }, []);
+  }, [reducedMotion, themeRef]);
 
   const redrawDoodles = useCallback(() => {
     const canvas = dCanvasRef.current;
@@ -343,11 +374,20 @@ export function HomePage() {
     if (e.pointerType === 'touch') return;
     heroHoverRef.current = true;
     heroPointerRef.current = { x: e.clientX, y: e.clientY };
+    const pRect = pCanvasRef.current?.getBoundingClientRect();
+    if (pRect) {
+      canvasPointerRef.current = {
+        x: ((e.clientX - pRect.left) / pRect.width) * 760,
+        y: ((e.clientY - pRect.top) / pRect.height) * 300,
+        active: true,
+      };
+    }
   };
   const handlePointerLeave = () => {
     heroHoverRef.current = false;
     heroDrawRef.current = false;
     activeDoodleRef.current = null;
+    canvasPointerRef.current.active = false;
   };
   const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
     if (
@@ -379,6 +419,14 @@ export function HomePage() {
     if (e.pointerType === 'touch') return;
     heroHoverRef.current = true;
     heroPointerRef.current = { x: e.clientX, y: e.clientY };
+    const pRect = pCanvasRef.current?.getBoundingClientRect();
+    if (pRect) {
+      canvasPointerRef.current = {
+        x: ((e.clientX - pRect.left) / pRect.width) * 760,
+        y: ((e.clientY - pRect.top) / pRect.height) * 300,
+        active: true,
+      };
+    }
     if (window.scrollY < 40 && introDoneRef.current && !dipActiveRef.current) {
       const ps = penStateRef.current;
       ps.visible = true;
@@ -407,12 +455,39 @@ export function HomePage() {
         stroke.color,
         dpr
       );
-      playNibScratch(soundRef.current);
+      playNibScratch(soundRef.current, themeRef.current);
     }
   };
   const endDraw = () => {
     heroDrawRef.current = false;
     activeDoodleRef.current = null;
+  };
+  // Re-color the hero "portfolio" canvas live whenever world theme or ink changes
+  useEffect(() => {
+    if (!introDoneRef.current) return;
+    strokeColorsRef.current = { main: ink, cross: ink, dot: ink, swoosh: ink };
+    renderPortfolioWord();
+  }, [theme, ink, renderPortfolioWord]);
+
+  // Ambient hero canvas loop for living worlds (neon hum, plane smoke drift, lantern fireflies)
+  useEffect(() => {
+    if (reducedMotion || (theme !== 'neon' && theme !== 'plane' && theme !== 'lantern')) return;
+    let raf = 0;
+    const tick = (now: number) => {
+      if (window.scrollY < window.innerHeight * 1.15) {
+        renderPortfolioWord(now / 1000);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [theme, reducedMotion, renderPortfolioWord]);
+
+  const triggerPowerSurge = () => {
+    if (theme !== 'neon') return;
+    document.documentElement.setAttribute('data-surge', 'true');
+    playCapClick(soundRef.current);
+    window.setTimeout(() => document.documentElement.removeAttribute('data-surge'), 680);
   };
   const clearDoodles = () => {
     doodlesRef.current = [];
@@ -506,12 +581,25 @@ export function HomePage() {
         b.pushInk('ink', makeUnderlineD(last.left, last.right, last.midY + last.height * 0.48, 5), 2.6);
       }
     }
+    const t = themeRef.current;
     OSS.forEach((_, idx) => {
       const slot = document.getElementById(`oss-tick-${idx}`);
       if (!slot) return;
       const sr = docRect(slot);
-      b.pushMove({ x: sr.cx - 8, y: sr.cy });
-      b.pushInk('ink', makeTickD(sr.cx, sr.cy, 15), 2.6, { revealId: `oss-row-${idx}` });
+      b.pushMove({ x: sr.cx - 6, y: sr.cy });
+      const ossMark =
+        t === 'plane'
+          ? `M ${sr.cx - 5} ${sr.cy - 5} L ${sr.cx + 5} ${sr.cy + 5} M ${sr.cx + 5} ${sr.cy - 5} L ${sr.cx - 5} ${sr.cy + 5}`
+          : t === 'blueprint'
+            ? `M ${sr.cx - 6} ${sr.cy} L ${sr.cx + 6} ${sr.cy} M ${sr.cx} ${sr.cy - 6} L ${sr.cx} ${sr.cy + 6}`
+            : t === 'lantern'
+              ? `M ${sr.cx} ${sr.cy - 7} L ${sr.cx} ${sr.cy + 7} M ${sr.cx - 7} ${sr.cy} L ${sr.cx + 7} ${sr.cy}`
+              : t === 'neon'
+                ? `M ${sr.cx} ${sr.cy - 6} L ${sr.cx + 6} ${sr.cy} L ${sr.cx} ${sr.cy + 6} L ${sr.cx - 6} ${sr.cy} Z`
+                : t === 'thread'
+                  ? `M ${sr.cx - 5} ${sr.cy - 5} L ${sr.cx + 5} ${sr.cy + 5} M ${sr.cx - 5} ${sr.cy + 5} L ${sr.cx + 5} ${sr.cy - 5}`
+                  : makeTickD(sr.cx, sr.cy, 15);
+      b.pushInk('ink', ossMark, t === 'blueprint' ? 1.8 : 2.5, { revealId: `oss-row-${idx}` });
     });
 
     // 4. WORK
@@ -531,6 +619,45 @@ export function HomePage() {
       const card = document.getElementById(`work-card-${idx}`);
       if (!card) return;
       const cr = docRect(card);
+      if (t === 'plane') {
+        // Plane already pins every postcard with pin.png — no redundant tick mark!
+        b.pushMove({ x: cr.cx, y: cr.top }, { cardIdx: idx });
+        return;
+      }
+      if (t === 'neon') {
+        // Bend a crisp rounded neon glass frame around each dark steel project card
+        const p = 5;
+        const r = 10;
+        const x0 = cr.left - p;
+        const y0 = cr.top - p;
+        const x1 = cr.right + p;
+        const y1 = cr.bottom + p;
+        const frameD = `M ${x0 + r} ${y0} L ${x1 - r} ${y0} Q ${x1} ${y0} ${x1} ${y0 + r} L ${x1} ${y1 - r} Q ${x1} ${y1} ${x1 - r} ${y1} L ${x0 + r} ${y1} Q ${x0} ${y1} ${x0} ${y1 - r} L ${x0} ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0}`;
+        b.pushMove({ x: x0 + r, y: y0 });
+        b.pushInk('ink', frameD, 2.4, { cardIdx: idx });
+        return;
+      }
+      if (t === 'lantern') {
+        // Tiny 4-point star sparkle lights the corner of the brass-framed card
+        const sx = cr.right - 6;
+        const sy = cr.top - 6;
+        b.pushMove({ x: sx, y: sy });
+        b.pushInk(
+          'ink',
+          `M ${sx} ${sy - 11} L ${sx} ${sy + 11} M ${sx - 11} ${sy} L ${sx + 11} ${sy} M ${sx - 5} ${sy - 5} L ${sx + 5} ${sy + 5} M ${sx + 5} ${sy - 5} L ${sx - 5} ${sy + 5}`,
+          2.0,
+          { cardIdx: idx }
+        );
+        return;
+      }
+      if (t === 'blueprint') {
+        // Precision CAD corner L-bracket registration mark (not a checkmark)
+        const bx = cr.right + 5;
+        const by = cr.top - 5;
+        b.pushMove({ x: bx - 18, y: by });
+        b.pushInk('ink', `M ${bx - 18} ${by} L ${bx} ${by} L ${bx} ${by + 18}`, 1.8, { cardIdx: idx });
+        return;
+      }
       const tx = cr.right - 10;
       const ty = cr.top - 10;
       b.pushMove({ x: tx - 8, y: ty });
@@ -565,7 +692,7 @@ export function HomePage() {
       b.pushMove({ x: hx, y: hy + 8 });
       b.pushInk('ink', makeHeartD(hx, hy, 15), 2.6, { isHeart: true });
     }
-  }, []);
+  }, [themeRef]);
 
   const shouldYieldPen = useCallback(
     () => heroDrawRef.current || (window.scrollY < 40 && heroHoverRef.current),
@@ -604,16 +731,46 @@ export function HomePage() {
           onPointerUp={endDraw}
           onPointerCancel={endDraw}
         >
+          {theme === 'plane' && <PlaneSkyBackdrop />}
           <canvas id="doodle-canvas" ref={dCanvasRef} aria-hidden="true" />
           <button
             type="button"
             className={`prop-cap-btn${penCapped ? ' is-capped' : ''}`}
-            onClick={togglePenCap}
-            title={penCapped ? 'Click to uncap the fountain pen' : 'Click to cap & park the fountain pen'}
-            aria-label={penCapped ? 'Uncap the fountain pen' : 'Cap the fountain pen'}
+            onClick={theme === 'chalkboard' || theme === 'thread' ? clearDoodles : togglePenCap}
+            title={
+              theme === 'chalkboard'
+                ? 'Swipe the felt eraser to wipe chalk doodles'
+                : theme === 'thread'
+                  ? 'Snip thread doodles with the brass stork scissors'
+                  : penCapped
+                    ? 'Click to uncap the pen'
+                    : 'Click to park the drawing tool'
+            }
+            aria-label={
+              theme === 'chalkboard'
+                ? 'Erase chalk doodles'
+                : theme === 'thread'
+                  ? 'Snip thread doodles'
+                  : penCapped
+                    ? 'Uncap pen'
+                    : 'Park tool'
+            }
           >
-            <img className="prop-cap" src="/assets/props/cap.png" alt="" draggable={false} />
-            <span className="prop-cap-tip">{penCapped ? 'uncap pen' : 'cap pen'}</span>
+            <img
+              className="prop-cap"
+              src={
+                theme === 'chalkboard'
+                  ? '/assets/props/eraser.png'
+                  : theme === 'thread'
+                    ? '/assets/props/scissors.png'
+                    : '/assets/props/cap.png'
+              }
+              alt=""
+              draggable={false}
+            />
+            <span className="prop-cap-tip">
+              {theme === 'chalkboard' ? 'wipe board' : theme === 'thread' ? 'snip ✂' : penCapped ? 'show tool' : 'cap pen'}
+            </span>
           </button>
 
           <div className="hero-inner">
@@ -648,8 +805,8 @@ export function HomePage() {
           </div>
 
           <p className="hero-hint reveal-item" id="hero-hint">
-            <span className="hint-mouse">psst… draw anywhere up here, then scroll. the pen keeps going ✎</span>
-            <span className="hint-touch">scroll down. the pen keeps writing ✎</span>
+            <span className="hint-mouse">{worldCfg.heroHintMouse}</span>
+            <span className="hint-touch">{worldCfg.heroHintTouch}</span>
           </p>
 
           <InkBottle />
@@ -688,7 +845,7 @@ export function HomePage() {
             <p className="kicker reveal-item" data-reveal-group="process">
               HOW I BUILD
             </p>
-            <WriteText id="process-heading" className="write-target process-heading" text="Talk, sketch, build, launch." />
+            <WriteText id="process-heading" className="write-target process-heading" text={worldCfg.processHeading} />
           </div>
           <div className="steps">
             {STEPS.map((step, idx) => (
@@ -788,13 +945,39 @@ export function HomePage() {
           <WriteText
             id="contact-heading"
             className="write-target contact-heading"
-            text="Let's make something people want to touch."
+            text={worldCfg.contactHeading}
           />
           <div className="contact-cta-row">
             <Link className="btn btn-solid btn-lg" id="contact-btn" to="/contact">
               say hi to {ME.name} ↗
             </Link>
-            <img id="wax-seal" src="/assets/props/seal.png" alt="" aria-hidden="true" draggable={false} />
+            {theme === 'plane' && (
+              <div className="airmail-envelope" aria-hidden="true">
+                <div className="airmail-flap" />
+                <img id="wax-seal" className="airmail-stamp" src={worldCfg.sealSrc} alt="" draggable={false} />
+              </div>
+            )}
+            {theme === 'neon' && (
+              <button
+                type="button"
+                className="neon-surge-btn"
+                onClick={triggerPowerSurge}
+                aria-label="Press red button to send a power surge through the neon tubes"
+                title="Trigger power surge"
+              >
+                <img id="wax-seal" src={worldCfg.sealSrc} alt="" draggable={false} />
+              </button>
+            )}
+            {theme !== 'plane' && theme !== 'neon' && theme !== 'blueprint' && theme !== 'chalkboard' && (
+              <img
+                id="wax-seal"
+                className={`seal-prop seal-prop--${theme}`}
+                src={worldCfg.sealSrc}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+              />
+            )}
           </div>
           <div className="contact-links reveal-item" data-reveal-group="contact">
             <a href={MAIL_HREF}>{ME.email}</a>

@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ME, PROJECTS } from '../data/portfolio';
 import { useInk } from '../context/InkContext';
+import { WORLD_ORDER, WORLDS } from '../data/themes';
 
 interface IndexEntry {
   id: string;
-  group: 'Pages' | 'Case Studies' | 'Actions';
+  group: 'Pages' | 'Case Studies' | 'Worlds' | 'Actions';
   label: string;
   hint: string;
   action: () => void;
@@ -18,6 +19,8 @@ export function NotebookIndex() {
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const {
+    theme,
+    setTheme,
     triggerBottleDip,
     toggleNotesMode,
     togglePenCap,
@@ -43,6 +46,13 @@ export function NotebookIndex() {
         label: p.name,
         hint: p.category,
         action: () => { navigate(`/projects/${p.slug}`); close(); },
+      })),
+      ...WORLD_ORDER.map((id) => ({
+        id: `world-${id}`,
+        group: 'Worlds' as const,
+        label: WORLDS[id].label,
+        hint: theme === id ? 'active ✓' : 'switch (T)',
+        action: () => { setTheme(id); close(); },
       })),
       {
         id: 'act-pdf',
@@ -76,7 +86,7 @@ export function NotebookIndex() {
         action: () => { navigator.clipboard?.writeText(ME.email).catch(() => {}); close(); },
       },
     ];
-  }, [navigate, triggerBottleDip, toggleNotesMode, togglePenCap, toggleSound, inkName, notesMode, penCapped, soundEnabled]);
+  }, [navigate, theme, setTheme, triggerBottleDip, toggleNotesMode, togglePenCap, toggleSound, inkName, notesMode, penCapped, soundEnabled]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

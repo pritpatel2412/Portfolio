@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useInk } from '../context/InkContext';
+import { WorldSwitcher } from './WorldSwitcher';
 
 export function DeskToolbar() {
   const {
@@ -11,7 +12,6 @@ export function DeskToolbar() {
     toggleNotesMode,
   } = useInk();
 
-  // Keyboard shortcut: press 'N' to toggle handwritten margin notes
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -28,12 +28,14 @@ export function DeskToolbar() {
 
   return (
     <div className="desk-toolbar" role="toolbar" aria-label="Notebook desk controls">
+      <WorldSwitcher />
+
       <button
         type="button"
         className={`desk-pill${soundEnabled ? ' is-on' : ''}`}
         onClick={toggleSound}
         aria-pressed={soundEnabled}
-        title="Toggle subtle fountain-pen paper scratch & stamp sounds"
+        title="Toggle subtle synthesized writing & stamp sounds"
       >
         <span className="desk-dot" />
         <span>{soundEnabled ? 'sound on' : 'sound off'}</span>
@@ -44,9 +46,9 @@ export function DeskToolbar() {
         className={`desk-pill${penCapped ? ' is-on' : ''}`}
         onClick={togglePenCap}
         aria-pressed={penCapped}
-        title="Cap or uncap the fountain pen"
+        title="Park or show the active drawing tool"
       >
-        <span>{penCapped ? 'uncap pen' : 'cap pen'}</span>
+        <span>{penCapped ? 'show tool' : 'park tool'}</span>
       </button>
 
       <button
