@@ -16,6 +16,9 @@ export interface InkPieceHooks {
 interface InkPathPiece extends InkPieceHooks {
   kind: 'ink' | 'thread';
   el: SVGPathElement;
+  maskPath?: SVGPathElement;
+  visGroup?: SVGGElement;
+  visMain?: SVGPathElement;
   len: number;
   startY: number;
   budget: number;
@@ -124,13 +127,19 @@ export function ScrollInkCanvas({
       if (p.kind === 'ink' || p.kind === 'thread') {
         if (clamped > 0 && !p.color) {
           p.color = colorNow;
-          p.el.setAttribute('stroke', p.color);
+          if (p.visMain) p.visMain.setAttribute('stroke', p.color);
+          else p.el.setAttribute('stroke', p.color);
         } else if (clamped === 0) {
           p.color = null;
         }
-        p.el.style.opacity = clamped > 0.002 ? '1' : '0';
-        p.el.style.strokeDashoffset = String(p.len * (1 - clamped));
-        p.el.classList.toggle('is-wet', clamped > 0 && clamped < 1);
+        if (p.maskPath && p.visGroup) {
+          p.visGroup.style.opacity = clamped > 0.002 ? '1' : '0';
+          p.maskPath.style.strokeDashoffset = String(p.len * (1 - clamped));
+        } else {
+          p.el.style.opacity = clamped > 0.002 ? '1' : '0';
+          p.el.style.strokeDashoffset = String(p.len * (1 - clamped));
+          p.el.classList.toggle('is-wet', clamped > 0 && clamped < 1);
+        }
 
         if (p.revealEl) p.revealEl.classList.toggle('is-in', clamped > 0.15);
         if (p.cardEl) p.cardEl.classList.toggle('is-in', clamped > 0.15);
@@ -195,33 +204,145 @@ export function ScrollInkCanvas({
 
     const rebuild = () => {
       if (destroyed) return;
-      const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      // Reset stale SVG dimensions first so switching from a taller theme never inflates scrollHeight!
+      svg.style.height = '0px';
+      svg.style.width = '0px';
+      svg.setAttribute('height', '0');
+      svg.setAttribute('width', '0');
+      svg.innerHTML = '';
+
+      const footer = document.querySelector('footer');
+      const footerBot = footer ? Math.ceil(footer.getBoundingClientRect().bottom + window.scrollY) : 0;
+      const docH = Math.max(
+        footerBot,
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight
+      );
       const docW = document.documentElement.clientWidth;
       svg.setAttribute('viewBox', `0 0 ${docW} ${docH}`);
       svg.setAttribute('width', String(docW));
       svg.setAttribute('height', String(docH));
       svg.style.width = `${docW}px`;
       svg.style.height = `${docH}px`;
-      svg.innerHTML = '';
+
+      const curTheme = themeRef.current;
+      const useMasked = curTheme === 'thread' || curTheme === 'plane' || curTheme === 'lantern';
+      const defs = useMasked ? document.createElementNS(SVG_NS, 'defs') : null;
+      if (defs) svg.appendChild(defs);
+      let maskSeq = 0;
 
       pieces = [];
       sealedMap = new Map();
       let cursor: Vec2 = { x: docW * 0.25, y: 120 };
 
-      const createPath = (d: string, width: number) => {
+      const createPath = (kind: 'ink' | 'thread', d: string, width: number) => {
         const el = document.createElementNS(SVG_NS, 'path');
         el.setAttribute('d', d);
         el.setAttribute('fill', 'none');
-        el.setAttribute('stroke', inkRef.current);
-        el.setAttribute('stroke-width', String(width));
         el.setAttribute('stroke-linecap', 'round');
         el.setAttribute('stroke-linejoin', 'round');
+
+        if (!useMasked || !defs) {
+          el.setAttribute('stroke', inkRef.current);
+          el.setAttribute('stroke-width', String(width));
+          svg.appendChild(el);
+          const len = Math.max(1, el.getTotalLength());
+          el.style.strokeDasharray = String(len);
+          el.style.strokeDashoffset = String(len);
+          el.style.opacity = '0';
+          return { el, len, maskPath: undefined, visGroup: undefined, visMain: undefined };
+        }
+
+        // Hidden geometry path for getPointAtLength
+        el.setAttribute('stroke', 'transparent');
         svg.appendChild(el);
         const len = Math.max(1, el.getTotalLength());
-        el.style.strokeDasharray = String(len);
-        el.style.strokeDashoffset = String(len);
-        el.style.opacity = '0';
-        return { el, len };
+
+        // Growing SVG reveal mask so real dashes/stitches/dots never get overridden!
+        const mid = `ink-m-${maskSeq++}`;
+        const mask = document.createElementNS(SVG_NS, 'mask');
+        mask.setAttribute('id', mid);
+        mask.setAttribute('maskUnits', 'userSpaceOnUse');
+        mask.setAttribute('x', '0');
+        mask.setAttribute('y', '0');
+        mask.setAttribute('width', String(docW));
+        mask.setAttribute('height', String(docH));
+        const maskPath = document.createElementNS(SVG_NS, 'path');
+        maskPath.setAttribute('d', d);
+        maskPath.setAttribute('fill', 'none');
+        maskPath.setAttribute('stroke', '#fff');
+        maskPath.setAttribute('stroke-width', String(width + 14));
+        maskPath.setAttribute('stroke-linecap', 'round');
+        maskPath.setAttribute('stroke-linejoin', 'round');
+        maskPath.style.strokeDasharray = String(len);
+        maskPath.style.strokeDashoffset = String(len);
+        mask.appendChild(maskPath);
+        defs.appendChild(mask);
+
+        const visGroup = document.createElementNS(SVG_NS, 'g');
+        visGroup.setAttribute('mask', `url(#${mid})`);
+        visGroup.style.opacity = '0';
+        const visMain = document.createElementNS(SVG_NS, 'path');
+        visMain.setAttribute('d', d);
+        visMain.setAttribute('fill', 'none');
+        visMain.setAttribute('stroke', inkRef.current);
+        visMain.setAttribute('stroke-linecap', 'round');
+        visMain.setAttribute('stroke-linejoin', 'round');
+
+        if (curTheme === 'thread') {
+          const isBasting = kind === 'thread';
+          const dash = isBasting ? '13 8' : '9 6';
+          const sw = isBasting ? 2.4 : 3.2;
+
+          // 1. Cloth contact shadow
+          const sh = document.createElementNS(SVG_NS, 'path');
+          sh.setAttribute('d', d);
+          sh.setAttribute('fill', 'none');
+          sh.setAttribute('stroke', 'rgba(40,25,10,0.28)');
+          sh.setAttribute('stroke-width', String(sw + 0.6));
+          sh.setAttribute('stroke-linecap', 'round');
+          sh.setAttribute('stroke-dasharray', dash);
+          sh.setAttribute('transform', 'translate(0.9, 1.5)');
+          visGroup.appendChild(sh);
+
+          // 2. Main twisted embroidery thread
+          visMain.setAttribute('stroke-width', String(sw));
+          visMain.setAttribute('stroke-dasharray', dash);
+          if (isBasting) visMain.setAttribute('opacity', '0.84');
+          visGroup.appendChild(visMain);
+
+          // 3. Glossy floss highlight sheen
+          const hi = document.createElementNS(SVG_NS, 'path');
+          hi.setAttribute('d', d);
+          hi.setAttribute('fill', 'none');
+          hi.setAttribute('stroke', 'rgba(255,255,255,0.44)');
+          hi.setAttribute('stroke-width', '0.95');
+          hi.setAttribute('stroke-linecap', 'round');
+          hi.setAttribute('stroke-dasharray', dash);
+          hi.setAttribute('transform', 'translate(-0.45, -0.55)');
+          visGroup.appendChild(hi);
+        } else if (curTheme === 'plane') {
+          visMain.setAttribute('stroke-width', String(kind === 'thread' ? 3.2 : 3.5));
+          visMain.setAttribute('stroke-dasharray', '0.1 11');
+          visGroup.appendChild(visMain);
+        } else {
+          // lantern golden dust dots + faint glow backing
+          const glow = document.createElementNS(SVG_NS, 'path');
+          glow.setAttribute('d', d);
+          glow.setAttribute('fill', 'none');
+          glow.setAttribute('stroke', inkRef.current);
+          glow.setAttribute('stroke-width', '7');
+          glow.setAttribute('stroke-linecap', 'round');
+          glow.setAttribute('stroke-dasharray', '0.1 9');
+          glow.setAttribute('opacity', '0.18');
+          visGroup.appendChild(glow);
+          visMain.setAttribute('stroke-width', '2.6');
+          visMain.setAttribute('stroke-dasharray', '0.1 9');
+          visGroup.appendChild(visMain);
+        }
+
+        svg.appendChild(visGroup);
+        return { el, len, maskPath, visGroup, visMain };
       };
 
       const builder: TimelineBuilder = {
@@ -236,7 +357,7 @@ export function ScrollInkCanvas({
         },
         pushInk(kind, d, width = 2.6, hooks = {}) {
           if (!d) return;
-          const obj = createPath(d, width);
+          const obj = createPath(kind, d, width);
           const startPt = obj.el.getPointAtLength(0);
           const endPt = obj.el.getPointAtLength(obj.len);
           const dy = Math.max(0, endPt.y - startPt.y);
@@ -245,6 +366,9 @@ export function ScrollInkCanvas({
           pieces.push({
             kind,
             el: obj.el,
+            maskPath: obj.maskPath,
+            visGroup: obj.visGroup,
+            visMain: obj.visMain,
             len: obj.len,
             startY: startPt.y,
             budget: Math.max(12, budget),

@@ -201,7 +201,7 @@ export const WORLDS: Record<WorldTheme, WorldConfig> = {
   },
   blueprint: {
     id: 'blueprint',
-    label: 'Midnight CAD Blueprint',
+    label: 'CAD Blueprint · Drafting',
     shortLabel: 'blueprint',
     toolSrc: '/assets/props/stylus.png',
     toolAlt: 'Silver drafting stylus',
