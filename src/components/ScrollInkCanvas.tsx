@@ -28,7 +28,7 @@ interface InkPathPiece extends InkPieceHooks {
   sealEl: HTMLElement | null;
 }
 
-interface MovePiece {
+interface MovePiece extends InkPieceHooks {
   kind: 'move';
   from: Vec2;
   to: Vec2;
@@ -38,6 +38,8 @@ interface MovePiece {
   vStart: number;
   vEnd: number;
   lastProg: number;
+  revealEl: HTMLElement | null;
+  cardEl: HTMLElement | null;
 }
 
 interface WritePiece extends InkPieceHooks {
@@ -64,7 +66,7 @@ export interface TimelineBuilder {
   cursor: Vec2;
   setCursor: (pt: Vec2) => void;
   pushInk: (kind: 'ink' | 'thread', d: string, width?: number, hooks?: InkPieceHooks) => void;
-  pushMove: (to: Vec2) => void;
+  pushMove: (to: Vec2, hooks?: InkPieceHooks) => void;
   pushWrite: (el: HTMLElement | null, hooks?: InkPieceHooks) => { end: Vec2; lines: TextLineInfo[] };
 }
 
@@ -86,7 +88,7 @@ export function ScrollInkCanvas({
   autoDrawAtTop = false,
 }: ScrollInkCanvasProps) {
   const svgRef = useRef<SVGSVGElement>(null);
-  const { inkRef, soundRef, penStateRef, dipActiveRef, reducedMotion } = useInk();
+  const { theme, themeRef, inkRef, soundRef, penStateRef, dipActiveRef, reducedMotion } = useInk();
   const buildRef = useRef(build);
   buildRef.current = build;
   const penActiveRef = useRef(penActive);
@@ -113,7 +115,11 @@ export function ScrollInkCanvas({
       // Dirty check: skip untouched pieces (huge speedup on scroll & page switch!)
       if (Math.abs(clamped - p.lastProg) < 0.0008) return;
       p.lastProg = clamped;
-      if (p.kind === 'move') return;
+      if (p.kind === 'move') {
+        if (p.cardEl) p.cardEl.classList.toggle('is-in', clamped > 0.12);
+        if (p.revealEl) p.revealEl.classList.toggle('is-in', clamped > 0.12);
+        return;
+      }
 
       if (p.kind === 'ink' || p.kind === 'thread') {
         if (clamped > 0 && !p.color) {
@@ -134,7 +140,7 @@ export function ScrollInkCanvas({
           if (shouldStamp !== Boolean(sealedMap.get(sid))) {
             sealedMap.set(sid, shouldStamp);
             p.sealEl.classList.toggle('is-stamped', shouldStamp);
-            if (shouldStamp) playWaxStamp(soundRef.current);
+            if (shouldStamp) playWaxStamp(soundRef.current, themeRef.current);
           }
         }
       } else if (p.kind === 'write') {
@@ -253,7 +259,7 @@ export function ScrollInkCanvas({
           });
           cursor = { x: endPt.x, y: endPt.y };
         },
-        pushMove(to) {
+        pushMove(to, hooks = {}) {
           const len = Math.hypot(to.x - cursor.x, to.y - cursor.y);
           pieces.push({
             kind: 'move',
@@ -265,6 +271,9 @@ export function ScrollInkCanvas({
             vStart: 0,
             vEnd: 0,
             lastProg: -1,
+            revealEl: hooks.revealId ? document.getElementById(hooks.revealId) : null,
+            cardEl: typeof hooks.cardIdx === 'number' ? document.getElementById(`work-card-${hooks.cardIdx}`) : null,
+            ...hooks,
           });
           cursor = { ...to };
         },
@@ -399,7 +408,7 @@ export function ScrollInkCanvas({
             ps.tx = pos.x;
             ps.ty = pos.y;
             ps.tlift = pos.lift;
-            if (pos.lift === 0) playNibScratch(soundRef.current);
+            if (pos.lift === 0) playNibScratch(soundRef.current, themeRef.current);
           } else if (lastFinished) {
             const pos = getPenPos(lastFinished, 1);
             ps.visible = true;
@@ -417,10 +426,17 @@ export function ScrollInkCanvas({
       if (!reducedMotion) raf = requestAnimationFrame(tick);
     };
 
+    let themeTimer: number | null = null;
+    const onFontsLoaded = () => {
+      if (!destroyed) rebuild();
+    };
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        requestAnimationFrame(startAfterFonts);
+        themeTimer = window.setTimeout(() => {
+          requestAnimationFrame(startAfterFonts);
+        }, 120);
       });
+      document.fonts.addEventListener?.('loadingdone', onFontsLoaded);
     } else {
       startAfterFonts();
     }
@@ -435,10 +451,12 @@ export function ScrollInkCanvas({
     return () => {
       destroyed = true;
       cancelAnimationFrame(raf);
+      if (themeTimer) window.clearTimeout(themeTimer);
       if (resizeTimer) window.clearTimeout(resizeTimer);
       window.removeEventListener('resize', onResize);
+      document.fonts?.removeEventListener?.('loadingdone', onFontsLoaded);
     };
-  }, [rebuildKey, reducedMotion, autoDrawAtTop, inkRef, soundRef, penStateRef, dipActiveRef]);
+  }, [rebuildKey, theme, reducedMotion, autoDrawAtTop, inkRef, themeRef, soundRef, penStateRef, dipActiveRef]);
 
   return <svg ref={svgRef} className="ink-layer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" />;
 }

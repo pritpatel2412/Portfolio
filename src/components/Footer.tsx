@@ -1,10 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ME } from '../data/portfolio';
+import { WORLDS } from '../data/themes';
+import { useInk } from '../context/InkContext';
 
 export function Footer() {
+  const { theme } = useInk();
+  const cfg = WORLDS[theme];
+
   return (
     <footer>
-      <span>© {ME.name} · written by hand, built with React, TypeScript &amp; real ink</span>
+      <span>© {ME.name} · {cfg.footerLeft}</span>
       <div style={{ display: 'flex', gap: '18px', alignItems: 'center', flexWrap: 'wrap' }}>
         <Link to="/process">process</Link>
         <Link to="/projects">projects</Link>
@@ -18,7 +23,7 @@ export function Footer() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          rewind ↑
+          {cfg.footerRight}
         </a>
       </div>
     </footer>
