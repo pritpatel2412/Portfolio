@@ -1,8 +1,11 @@
 User-agent: *
 Allow: /
 
-# Search engines & AI answer engines (AEO / GEO)
+# Search engines & AI answer engines (SEO / AEO / GEO)
 User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: Bingbot
@@ -14,13 +17,22 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://pritfolio.vercel.app/sitemap.xml

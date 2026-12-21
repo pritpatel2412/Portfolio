@@ -16,7 +16,7 @@
 - Résumé Drive: https://drive.google.com/file/d/1A5FbgmfZmK-kuUbTDt42ECnz_JsFM-WA/view?usp=sharing
 
 ## Key Pages
-- [Home](https://pritfolio.vercel.app/): Interactive fountain-pen handwritten portfolio overview.
+- [Home](https://pritfolio.vercel.app/): Interactive 8-world portfolio (Fountain Pen Notebook, Thread Linen, Neon Brick Wall, Paper Plane Sky, Midnight Lantern, CAD Blueprint, Slate Chalkboard, Typewriter Dossier).
 - [Projects](https://pritfolio.vercel.app/projects): Curated projects directory with case studies.
 - [Process & Journey](https://pritfolio.vercel.app/process): 4-chapter build process (Talk, Sketch, Build, Launch) and timeline.
 - [Experience & Open Source](https://pritfolio.vercel.app/experience): Roles at StayChat AI, Elevance Skills, Horizon Tech X, CHARUSAT, and merged upstream PRs.

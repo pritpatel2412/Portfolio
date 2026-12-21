@@ -1,15 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pritfolio.vercel.app/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/projects</loc><priority>0.9</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/projects/blip</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/projects/searchmind</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/projects/redforge</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/projects/codeguard</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/projects/kyren</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/projects/kemlang</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/experience</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/process</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/resume</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://pritfolio.vercel.app/contact</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://pritfolio.vercel.app/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pritfolio.vercel.app/og.png</image:loc>
+      <image:title>Prit Patel — Interactive Portfolio Preview</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pritfolio.vercel.app/projects</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pritfolio.vercel.app/projects/blip</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pritfolio.vercel.app/assets/work/blip.jpg</image:loc>
+      <image:title>Blip — Local-first Windows 11 pixel pet for focus</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pritfolio.vercel.app/projects/searchmind</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pritfolio.vercel.app/assets/work/searchmind.jpg</image:loc>
+      <image:title>SearchMind API — Open-source Tavily alternative for AI agents</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pritfolio.vercel.app/projects/redforge</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://pritfolio.vercel.app/assets/work/redforge.jpg</image:loc>
+      <image:title>RedForge — Autonomous AI security orchestration</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pritfolio.vercel.app/projects/codeguard</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pritfolio.vercel.app/assets/work/codeguard.jpg</image:loc>
+      <image:title>CodeGuard — AI PR security review</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pritfolio.vercel.app/projects/kyren</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pritfolio.vercel.app/assets/work/kyren.jpg</image:loc>
+      <image:title>Kyren — AI-native learning OS</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pritfolio.vercel.app/projects/kemlang</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://pritfolio.vercel.app/assets/work/kemlang.jpg</image:loc>
+      <image:title>KemLang — Gujarati-inspired programming language</image:title>
+    </image:image>
+  </url>
+  <url><loc>https://pritfolio.vercel.app/experience</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pritfolio.vercel.app/process</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pritfolio.vercel.app/resume</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pritfolio.vercel.app/contact</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

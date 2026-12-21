@@ -3,11 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b2560'/%3E%3Cpath d='M16 6l6 12-6 8-6-8z' fill='%23f6f2e9'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%231b2560'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>Prit Patel — AI Product Builder &amp; Full-Stack Engineer</title>
     <meta
       name="description"
@@ -19,7 +18,9 @@
     />
     <meta name="author" content="Prit Patel" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#f6f2e9" />
+    <meta name="theme-color" content="#0A0908" />
+    <meta property="og:image:type" content="image/png" />
+    <meta name="twitter:url" content="https://pritfolio.vercel.app/" />
     <meta name="geo.region" content="IN-GJ" />
     <meta name="geo.placename" content="Anand, Gujarat, India" />
     <link rel="canonical" href="https://pritfolio.vercel.app/" />
@@ -75,6 +76,17 @@
               "@type": "CollegeOrUniversity",
               "name": "CHARUSAT University (CSPIT)"
             },
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "credentialCategory": "degree",
+              "name": "B.Tech Computer Science & Engineering (9.71 / 10 CGPA, 2023–2027)"
+            },
+            "award": [
+              "9.71 / 10 CGPA in B.Tech CSE at CHARUSAT University",
+              "100 / 100 in Higher Secondary Mathematics",
+              "400+ LeetCode Algorithmic Problems Solved",
+              "18 Merged External Open-Source Pull Requests across 90k+ GitHub Stars"
+            ],
             "worksFor": {
               "@type": "Organization",
               "name": "StayChat AI"
@@ -248,6 +260,23 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:780px;margin:0 auto;padding:32px;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1>Prit Patel — AI Product Builder &amp; Full-Stack Engineer</h1>
+        <p>Final-year B.Tech Computer Science &amp; Engineering student at CHARUSAT University (9.71/10 CGPA, Anand, Gujarat, India) and AI Developer Intern at StayChat AI. Building agentic AI systems, deterministic LLM guardrails, RAG pipelines, security tooling, and full-stack software. 18 merged external open-source PRs across repositories totaling 90,000+ GitHub stars.</p>
+        <h2>Selected Projects</h2>
+        <ul>
+          <li><a href="https://meetblip.vercel.app">Blip</a> — Free open-source (MIT) Windows 11 pixel pet for focus tracking.</li>
+          <li><a href="https://search-mind-api.vercel.app">SearchMind API</a> — Open-source Tavily alternative for AI agents with Brave/SerpAPI failover &amp; Redis caching.</li>
+          <li><a href="https://redforgex.vercel.app">RedForge</a> — Autonomous security orchestration running 11 parallel HTTP probing modules.</li>
+          <li><a href="https://trycodeguard.vercel.app">CodeGuard</a> — Automated PR security review with Policy-as-Prompt rules and auto-fix PRs.</li>
+          <li><a href="https://kyren.vercel.app/">Kyren</a> — AI learning OS with MediaPipe proctoring and RAG doubt resolution.</li>
+          <li><a href="https://kemlang.vercel.app/">KemLang</a> — Gujarati-inspired programming language with AST parser, CLI, and VS Code extension.</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:pritptl2412@gmail.com">pritptl2412@gmail.com</a> · WhatsApp: <a href="https://wa.me/916353769515">+91 6353769515</a> · GitHub: <a href="https://github.com/pritpatel2412">pritpatel2412</a> · LinkedIn: <a href="https://www.linkedin.com/in/prit-patel-904272307">prit-patel-904272307</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
