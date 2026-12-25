@@ -20,7 +20,7 @@ Prit Patel (`pritpatel2412`) is an AI product builder, open-source contributor, 
 - CHARUSAT University (CSPIT) — B.Tech CSE, 9.71/10 CGPA (2023–2027)
 - Knowledge High School — Higher Secondary (Science), 100/100 in Mathematics (2021–2023)
 - 400+ LeetCode problems solved (https://leetcode.com/u/prit__2412/)
-- 18 external open-source PRs merged, 17 active PRs in review, 2 private security advisories submitted responsibly
+- 20 external open-source PRs merged (95k+ combined repo stars across cognee, OpenMausBot, LEANN, MoviePilot, parsedatetime, aiometadata, crossnote & agent-trace), 24 active PRs in review, 2 private security advisories submitted responsibly
 - Certifications: IBM Cybersecurity & DevOps Essentials, ML Essentials, GfG 160 Days of Problem Solving
 
 ## Direct Q&A

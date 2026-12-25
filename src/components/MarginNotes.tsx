@@ -16,7 +16,7 @@ const NOTES_BY_ROUTE: Record<string, NoteSpot[]> = {
     { text: 'real italic nib!', sub: 'drawn live on <canvas>', top: '28%', right: '5%', rot: '3deg', color: 'red' },
     { text: 'click bottle ↓', sub: 'cycles 4 real ink hues', top: '68%', right: '14%', rot: '-3deg', color: 'blue' },
     { text: '9.71 GPA · 100 Maths', sub: 'CHARUSAT B.Tech CSE', top: '124%', right: '6%', rot: '2.5deg', color: 'red' },
-    { text: '18 PRs merged!', sub: '90k+ combined repo ★', top: '53%', left: '3%', rot: '-3.5deg', color: 'red' },
+    { text: '20 PRs merged!', sub: '95k+ combined repo ★', top: '53%', left: '3%', rot: '-3.5deg', color: 'red' },
   ],
   '/projects': [
     { text: 'zero demo cards', sub: 'every link is live', top: '28%', right: '5%', rot: '2.5deg', color: 'red' },

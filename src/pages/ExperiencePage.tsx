@@ -92,7 +92,7 @@ export function ExperiencePage() {
     <>
       <PageSEO
         title="Work Experience & Open Source — Prit Patel"
-        description="StayChat AI, Elevance Skills, Horizon Tech X, CHARUSAT University (9.71 GPA), and 18 merged open-source PRs across cognee, OpenMausBot, LEANN, MoviePilot & crossnote."
+        description="StayChat AI, Elevance Skills, Horizon Tech X, CHARUSAT University (9.71 GPA), and 20 merged external OSS PRs across cognee, OpenMausBot, LEANN, MoviePilot, parsedatetime, aiometadata, crossnote & agent-trace."
         path="/experience"
       />
       <ScrollInkCanvas build={build} autoDrawAtTop />
@@ -106,7 +106,7 @@ export function ExperiencePage() {
           <p className="kicker">WORK EXPERIENCE &amp; EDUCATION</p>
           <WriteText as="h1" id="exp-heading" className="write-target page-title" text="Where I've built." />
           <p className="page-lead reveal-item is-in" data-reveal-group="exp-hero">
-            From WhatsApp-native hotel booking agents and local GAN pipelines to autonomous security orchestration and open-source fixes across 90k+ stars.
+            From WhatsApp-native hotel booking agents and local GAN pipelines to autonomous security orchestration and open-source fixes across 95k+ stars.
           </p>
         </section>
 

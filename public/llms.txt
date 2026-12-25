@@ -1,6 +1,6 @@
 # Prit Patel — AI Product Builder & Full-Stack Engineer
 
-> Final-year B.Tech CSE student at CHARUSAT University (9.71 / 10 CGPA, graduating 2027) and AI Developer Intern at StayChat AI. Builds agentic AI systems, deterministic LLM guardrails, RAG pipelines, security tooling, and full-stack software. 18 external open-source PRs merged across repositories totaling 90k+ GitHub stars.
+> Final-year B.Tech CSE student at CHARUSAT University (9.71 / 10 CGPA, graduating 2027) and AI Developer Intern at StayChat AI. Builds agentic AI systems, deterministic LLM guardrails, RAG pipelines, security tooling, and full-stack software. 20 external open-source PRs merged across repositories totaling 95k+ GitHub stars (plus 24 active PRs in review).
 
 ## Identity & Contact
 - Name: Prit Patel (`pritpatel2412`)
@@ -31,12 +31,15 @@
 - [Kyren](https://pritfolio.vercel.app/projects/kyren): AI learning OS with automated course generation, 30 fps in-browser MediaPipe proctoring, and RAG doubt assistant. Live: https://kyren.vercel.app/
 - [KemLang](https://pritfolio.vercel.app/projects/kemlang): Gujarati-inspired programming language with handwritten recursive-descent AST parser, CLI, web playground, and VS Code extension. Live: https://kemlang.vercel.app/
 
-## Open-Source Highlights (18 External PRs Merged · 90k+ Stars)
-- topoteretes/cognee (34.1k ★): PR #3457 `fix(graph)` — added missing `is_empty` to `NeptuneGraphDB`.
-- milind-soni/OpenMausBot (32.9k ★): 5 merged PRs (#7535, #7339, #6842, #6546, #6547) covering secret redaction, continuation routing, connected-apps prompts, and tests.
+## Open-Source Highlights (20 External PRs Merged · 95k+ Stars · 24 Active in Review)
+- topoteretes/cognee (34.2k ★): PR #3457 `fix(graph)` — added missing `is_empty` to `NeptuneGraphDB`.
+- milind-soni/OpenMausBot (33.3k ★): 7 merged PRs (#10504, #10508, #7535, #7339, #6842, #6546, #6547) covering failover restore, CUA health auto-restart, secret redaction, continuation routing, and tests.
 - StarTrail-org/LEANN (13.9k ★): 2 merged PRs (#379, #378) covering conditional OpenAI/MLX embedding progress bars and docs.
-- jxxghp/MoviePilot (12.3k ★): PR #7996 `fix(auth)` — blocked unauthorized public agent inference in manual mode (14/14 CI green).
-- shd101wyy/crossnote (574 ★): PR #726 `fix(ebook)` — awaited cleanup of downloaded images inside `finally` before resolving export.
+- jxxghp/MoviePilot (12.4k ★): 2 merged PRs (#8064, #7996) covering qBittorrent priority readback and blocking unauthorized public agent inference.
+- bear/parsedatetime (712 ★): 2 merged PRs (#387, #386) fixing week-modifier and signed year-offset bugs.
+- cedya77/aiometadata (606 ★): PR #1003 `fix(jellyfin)` — kept unreleased watchlist films in upcoming.
+- shd101wyy/crossnote (576 ★): PR #726 `fix(ebook)` — awaited cleanup of downloaded images inside `finally` before resolving export.
+- Siddhant-K-code/agent-trace (310 ★): 4 merged PRs (#880, #868, #867, #866) adding SendGrid, Vault & AWS ASIA* secret redaction and sensitive URI path matching.
 
 ## Detailed Context
 - Full dossier: https://pritfolio.vercel.app/llms-full.txt

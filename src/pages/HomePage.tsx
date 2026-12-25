@@ -707,7 +707,7 @@ export function HomePage() {
     <>
       <PageSEO
         title="Prit Patel — AI Product Builder & Full-Stack Engineer"
-        description="Interactive fountain-pen portfolio of Prit Patel (CHARUSAT 9.71 GPA, StayChat AI intern). Blip, SearchMind API, RedForge, CodeGuard, Kyren, KemLang & 18 merged open-source PRs."
+        description="Interactive fountain-pen portfolio of Prit Patel (CHARUSAT 9.71 GPA, StayChat AI intern). Blip, SearchMind API, RedForge, CodeGuard, Kyren, KemLang & 20 merged external OSS PRs."
         path="/"
       />
       <ScrollInkCanvas
