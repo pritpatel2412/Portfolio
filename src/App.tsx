@@ -9,6 +9,7 @@ import { PageTurnOverlay } from './components/PageTurnOverlay';
 import { MarginNotes } from './components/MarginNotes';
 import { DeskToolbar } from './components/DeskToolbar';
 import { NotebookIndex } from './components/NotebookIndex';
+import { DreamsBoard } from './components/DreamsBoard';
 import { HomePage } from './pages/HomePage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -16,6 +17,8 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { ResumePage } from './pages/ResumePage';
 import { ContactPage } from './pages/ContactPage';
+import { NowPage } from './pages/NowPage';
+import { GuestbookPage } from './pages/GuestbookPage';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -47,6 +50,7 @@ export function App() {
         <FountainPen />
         <DeskToolbar />
         <NotebookIndex />
+        <DreamsBoard mode="drawer" />
         <ScrollManager />
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -56,6 +60,8 @@ export function App() {
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/now" element={<NowPage />} />
+          <Route path="/guestbook" element={<GuestbookPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </InkProvider>

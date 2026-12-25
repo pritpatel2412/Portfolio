@@ -95,7 +95,9 @@ export function Nav() {
             <Link to="/projects">02 · Projects</Link>
             <Link to="/experience">03 · Experience &amp; OSS</Link>
             <Link to="/resume">04 · Résumé (PDF)</Link>
-            <Link to="/contact">05 · Write a Note / DM</Link>
+            <Link to="/now">05 · Dreams Board [D]</Link>
+            <Link to="/guestbook">06 · Ink Guestbook</Link>
+            <Link to="/contact">07 · Write a Note / DM</Link>
 
             <div className="mobile-drawer-foot">
               <a href={ME.whatsapp} target="_blank" rel="noopener noreferrer">

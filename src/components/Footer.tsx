@@ -21,6 +21,8 @@ export function Footer() {
         <Link to="/projects">projects</Link>
         <Link to="/experience">experience</Link>
         <Link to="/resume">résumé</Link>
+        <Link to="/now">dreams</Link>
+        <Link to="/guestbook">guestbook</Link>
         <Link to="/contact">contact</Link>
         <a
           href="#top"

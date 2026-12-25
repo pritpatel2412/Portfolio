@@ -39,6 +39,8 @@ export function NotebookIndex() {
       { id: 'projects', group: 'Pages', label: 'All Projects Gallery', hint: '/projects', action: () => { navigate('/projects'); close(); } },
       { id: 'experience', group: 'Pages', label: 'Work Experience & OSS', hint: '/experience', action: () => { navigate('/experience'); close(); } },
       { id: 'resume', group: 'Pages', label: 'Résumé (PDF + Drive)', hint: '/resume', action: () => { navigate('/resume'); close(); } },
+      { id: 'now', group: 'Pages', label: 'Dreams & Bucket List Pinboard', hint: 'D · /now', action: () => { navigate('/now'); close(); } },
+      { id: 'guestbook', group: 'Pages', label: 'Time Capsule / Ink Guestbook', hint: '/guestbook', action: () => { navigate('/guestbook'); close(); } },
       { id: 'contact', group: 'Pages', label: 'Write a Note / DM', hint: '/contact', action: () => { navigate('/contact'); close(); } },
       ...PROJECTS.map((p) => ({
         id: `proj-${p.slug}`,
@@ -68,6 +70,7 @@ export function NotebookIndex() {
         },
       },
       { id: 'act-dip', group: 'Actions', label: `Dip Ink Bottle (now: ${inkName})`, hint: 'colour', action: () => { triggerBottleDip(); close(); } },
+      { id: 'act-dreams', group: 'Actions', label: 'Open Secret Dreams Pinboard', hint: 'D', action: () => { close(); window.dispatchEvent(new Event('open-dreams-board')); } },
       { id: 'act-notes', group: 'Actions', label: notesMode ? 'Hide Margin Notes' : 'Show Margin Notes', hint: 'N', action: () => { toggleNotesMode(); close(); } },
       { id: 'act-cap', group: 'Actions', label: penCapped ? 'Uncap Fountain Pen' : 'Cap Fountain Pen', hint: 'quiet', action: () => { togglePenCap(); close(); } },
       { id: 'act-sound', group: 'Actions', label: soundEnabled ? 'Mute Paper Sounds' : 'Enable Paper Sounds', hint: 'audio', action: () => { toggleSound(); close(); } },

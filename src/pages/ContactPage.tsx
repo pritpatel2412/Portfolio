@@ -298,6 +298,18 @@ export function ContactPage() {
                 <span className="sticky-label">availability</span>
                 <p>Open to AI/ML internships, full-stack / backend SWE roles, and ambitious open-source collaborations.</p>
               </div>
+              <div className="contact-capsule-cta">
+                <Link to="/guestbook" className="btn btn-ghost btn-sm">
+                  sign the ink guestbook ✎
+                </Link>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => window.dispatchEvent(new Event('open-dreams-board'))}
+                >
+                  dreams board [D]
+                </button>
+              </div>
             </div>
           </div>
         </section>
