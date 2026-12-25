@@ -12,6 +12,9 @@ dist
 dist-ssr
 .next
 *.tsbuildinfo
+.env
+.env.*
+!.env.example
 *.local
 
 # Editor directories and files
