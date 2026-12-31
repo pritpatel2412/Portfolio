@@ -121,7 +121,7 @@ export const ME = {
     'AI product builder with a curious mind. Resilient backends, autonomous agents, and products that feel a little bit like play.',
   aboutHeading: 'Part builder, part bug-hunter, fully caffeinated.',
   about:
-    'Final-year B.Tech CSE student at CHARUSAT University (9.71 / 10, graduating 2027) building agentic AI systems, security tooling, and production backends. Most days I’m either shipping zero-to-one products or reading unfamiliar codebases, reproducing real bugs, and sending upstream pull requests with tests. 400+ LeetCode problems solved, 22 upstream PRs merged across 9 public repos totaling 96k+ stars (30 external PRs total, plus 34 active PRs in review).',
+    'Final-year B.Tech CSE student at CHARUSAT University (9.71 / 10, graduating 2027) building agentic AI systems, security tooling, and production backends. Most days I’m either shipping zero-to-one products or reading unfamiliar codebases, reproducing real bugs, and sending upstream pull requests with tests. 400+ LeetCode problems solved, 24 upstream PRs merged across 9 public repos totaling 96.7k stars (32 external PRs total, plus 33 active PRs in review).',
   email: 'pritptl2412@gmail.com',
   instagram: 'https://www.instagram.com/prit__2412/',
   instagramHandle: '@prit__2412',
@@ -201,7 +201,7 @@ export const PROCESS_CHAPTERS: ProcessChapter[] = [
     title: 'Build',
     tagline: 'Write boring, fast, testable code — then make the UI feel alive.',
     story:
-      'I ship thin vertical slices end to end: strict TypeScript on the front, typed Python/FastAPI or Node on the back, Redis caches and Celery queues where latency matters. Every weird bug I hit turns into a regression test — the same habit behind 22 merged upstream OSS PRs.',
+      'I ship thin vertical slices end to end: strict TypeScript on the front, typed Python/FastAPI or Node on the back, Redis caches and Celery queues where latency matters. Every weird bug I hit turns into a regression test — the same habit behind 24 merged upstream OSS PRs.',
     icon: 'build',
     deliverables: [
       'Strict TypeScript + Python/FastAPI implementation',
@@ -254,8 +254,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   },
   {
     year: '2026',
-    title: '22 upstream PRs merged across 96k+ GitHub stars',
-    detail: 'Read unfamiliar upstream codebases — cognee (34.3k★), OpenMausBot (33.6k★, 8 PRs), LEANN (13.9k★), MoviePilot (12.4k★), parsedatetime, aiometadata, crossnote, agent-trace & kernel-ai-assistant — and shipped tested fixes.',
+    title: '24 upstream PRs merged across 96k+ GitHub stars',
+    detail: 'Read unfamiliar upstream codebases — cognee (34.3k★), OpenMausBot (33.8k★, 10 PRs), LEANN (13.9k★), MoviePilot (12.4k★), parsedatetime, aiometadata, crossnote, agent-trace & kernel-ai-assistant — and shipped tested fixes.',
     href: '/experience#exp-oss',
   },
   {
@@ -267,10 +267,10 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
 ];
 
 export const OSS_STATS: OssStat[] = [
-  { val: '22', em: '', label: 'Upstream PRs merged' },
-  { val: '34', em: '', label: 'Active PRs in review' },
+  { val: '24', em: '', label: 'Upstream PRs merged' },
+  { val: '33', em: '', label: 'Active PRs in review' },
   { val: '2', em: '', label: 'Private security advisories' },
-  { val: '96k', em: '+', label: 'Combined repo stars' },
+  { val: '96.7k', em: '', label: 'Combined repo stars' },
 ];
 
 export const OSS: OssContribution[] = [
@@ -285,10 +285,10 @@ export const OSS: OssContribution[] = [
   },
   {
     repo: 'milind-soni/OpenMausBot',
-    stars: '33.6k ★',
-    badge: '8 PRs merged',
-    url: 'https://github.com/milind-soni/OpenMausBot/pull/10507',
-    desc: 'OAuth token renewal during long turns (#10507), failover idle-thread restore, CUA health auto-restart, secret redaction & routing tests.',
+    stars: '33.8k ★',
+    badge: '10 PRs merged',
+    url: 'https://github.com/milind-soni/OpenMausBot/pull/11202',
+    desc: 'MCP tool budget protection (#11202), coordinator NEEDS INPUT fix (#11201), OAuth token renewal (#10507), failover restore, CUA restart & secret redaction.',
     category: 'AI Agents & Security',
     date: 'Dec 2026',
   },
@@ -321,7 +321,7 @@ export const OSS: OssContribution[] = [
   },
   {
     repo: 'cedya77/aiometadata',
-    stars: '612 ★',
+    stars: '616 ★',
     badge: 'PR #1003',
     url: 'https://github.com/cedya77/aiometadata/pull/1003',
     desc: 'fix(jellyfin) — kept unreleased watchlist films in upcoming metadata responses.',
@@ -339,7 +339,7 @@ export const OSS: OssContribution[] = [
   },
   {
     repo: 'Siddhant-K-code/agent-trace',
-    stars: '320 ★',
+    stars: '322 ★',
     badge: '4 PRs merged',
     url: 'https://github.com/Siddhant-K-code/agent-trace/pull/880',
     desc: 'Added SendGrid, Vault (hvs/hvb/hvr) & AWS ASIA* secret redaction + absolute URI path matching.',
