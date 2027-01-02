@@ -92,7 +92,7 @@ export function ExperiencePage() {
     <>
       <PageSEO
         title="Work Experience & Open Source — Prit Patel"
-        description="StayChat AI, Elevance Skills, Horizon Tech X, CHARUSAT University (9.71 GPA), and 24 merged upstream OSS PRs across cognee, OpenMausBot (10), LEANN, MoviePilot, parsedatetime, aiometadata, crossnote, agent-trace & kernel-ai-assistant."
+        description="StayChat AI, Elevance Skills, Horizon Tech X, CHARUSAT University (9.71 GPA), and 34 merged upstream OSS PRs across cognee, OpenMausBot (14), LEANN, MoviePilot, parsedatetime (3), aiometadata, crossnote, agent-trace (7) & kernel-ai-assistant (3)."
         path="/experience"
       />
       <ScrollInkCanvas build={build} autoDrawAtTop />

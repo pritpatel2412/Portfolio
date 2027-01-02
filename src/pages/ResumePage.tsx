@@ -12,7 +12,7 @@ const QUICK_HIGHLIGHTS = [
   'AI Developer Intern at StayChat AI — WhatsApp hotel-booking agents & deterministic Python guardrails',
   'Elevance Skills Data Science Intern — Stable Diffusion 1.5/2.1 Gradio app & self-attention conditional GAN',
   'Final-year B.Tech CSE at CHARUSAT University (9.71 / 10 CGPA · 100 / 100 in Maths)',
-  '24 merged upstream OSS PRs across cognee, OpenMausBot (10), LEANN, MoviePilot, parsedatetime, aiometadata, crossnote, agent-trace & kernel-ai-assistant',
+  '34 merged upstream OSS PRs across cognee, OpenMausBot (14), LEANN, MoviePilot, parsedatetime (3), aiometadata, crossnote, agent-trace (7) & kernel-ai-assistant (3)',
   '400+ LeetCode problems solved · IBM Cybersecurity & DevOps Essentials',
 ];
 
@@ -44,7 +44,7 @@ export function ResumePage() {
     <>
       <PageSEO
         title="Résumé — Prit Patel (PDF & Google Drive)"
-        description="View or download Prit Patel's résumé (AI Developer Intern at StayChat AI, B.Tech CSE CHARUSAT 9.71 GPA, 24 merged upstream OSS PRs)."
+        description="View or download Prit Patel's résumé (AI Developer Intern at StayChat AI, B.Tech CSE CHARUSAT 9.71 GPA, 34 merged upstream OSS PRs)."
         path="/resume"
       />
       <ScrollInkCanvas build={build} autoDrawAtTop />

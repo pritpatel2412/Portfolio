@@ -121,7 +121,7 @@ export const ME = {
     'AI product builder with a curious mind. Resilient backends, autonomous agents, and products that feel a little bit like play.',
   aboutHeading: 'Part builder, part bug-hunter, fully caffeinated.',
   about:
-    'Final-year B.Tech CSE student at CHARUSAT University (9.71 / 10, graduating 2027) building agentic AI systems, security tooling, and production backends. Most days I’m either shipping zero-to-one products or reading unfamiliar codebases, reproducing real bugs, and sending upstream pull requests with tests. 400+ LeetCode problems solved, 24 upstream PRs merged across 9 public repos totaling 96.7k stars (32 external PRs total, plus 33 active PRs in review).',
+    'Final-year B.Tech CSE student at CHARUSAT University (9.71 / 10, graduating 2027) building agentic AI systems, security tooling, and production backends. Most days I’m either shipping zero-to-one products or reading unfamiliar codebases, reproducing real bugs, and sending upstream pull requests with tests. 400+ LeetCode problems solved, 34 upstream PRs merged across 9 public repos totaling 96.8k stars (42 external PRs total, plus 34 active PRs in review and 4 private advisories).',
   email: 'pritptl2412@gmail.com',
   instagram: 'https://www.instagram.com/prit__2412/',
   instagramHandle: '@prit__2412',
@@ -201,7 +201,7 @@ export const PROCESS_CHAPTERS: ProcessChapter[] = [
     title: 'Build',
     tagline: 'Write boring, fast, testable code — then make the UI feel alive.',
     story:
-      'I ship thin vertical slices end to end: strict TypeScript on the front, typed Python/FastAPI or Node on the back, Redis caches and Celery queues where latency matters. Every weird bug I hit turns into a regression test — the same habit behind 24 merged upstream OSS PRs.',
+      'I ship thin vertical slices end to end: strict TypeScript on the front, typed Python/FastAPI or Node on the back, Redis caches and Celery queues where latency matters. Every weird bug I hit turns into a regression test — the same habit behind 34 merged upstream OSS PRs.',
     icon: 'build',
     deliverables: [
       'Strict TypeScript + Python/FastAPI implementation',
@@ -254,8 +254,8 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   },
   {
     year: '2026',
-    title: '24 upstream PRs merged across 96k+ GitHub stars',
-    detail: 'Read unfamiliar upstream codebases — cognee (34.3k★), OpenMausBot (33.8k★, 10 PRs), LEANN (13.9k★), MoviePilot (12.4k★), parsedatetime, aiometadata, crossnote, agent-trace & kernel-ai-assistant — and shipped tested fixes.',
+    title: '34 upstream PRs merged across 96.8k+ GitHub stars',
+    detail: 'Read unfamiliar upstream codebases — cognee (34.4k★), OpenMausBot (33.9k★, 14 PRs), LEANN (13.9k★), MoviePilot (12.4k★), parsedatetime (3 PRs), aiometadata, crossnote, agent-trace (7 PRs) & kernel-ai-assistant (3 PRs) — and shipped tested fixes.',
     href: '/experience#exp-oss',
   },
   {
@@ -267,16 +267,16 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
 ];
 
 export const OSS_STATS: OssStat[] = [
-  { val: '24', em: '', label: 'Upstream PRs merged' },
-  { val: '33', em: '', label: 'Active PRs in review' },
-  { val: '2', em: '', label: 'Private security advisories' },
-  { val: '96.7k', em: '', label: 'Combined repo stars' },
+  { val: '34', em: '', label: 'Upstream PRs merged' },
+  { val: '34', em: '', label: 'Active PRs in review' },
+  { val: '4', em: '', label: 'Private security advisories' },
+  { val: '96.8k', em: '', label: 'Combined repo stars' },
 ];
 
 export const OSS: OssContribution[] = [
   {
     repo: 'topoteretes/cognee',
-    stars: '34.3k ★',
+    stars: '34.4k ★',
     badge: 'PR #3457',
     url: 'https://github.com/topoteretes/cognee/pull/3457',
     desc: 'fix(graph) — added missing is_empty method to NeptuneGraphDB.',
@@ -285,12 +285,12 @@ export const OSS: OssContribution[] = [
   },
   {
     repo: 'milind-soni/OpenMausBot',
-    stars: '33.8k ★',
-    badge: '10 PRs merged',
-    url: 'https://github.com/milind-soni/OpenMausBot/pull/11202',
-    desc: 'MCP tool budget protection (#11202), coordinator NEEDS INPUT fix (#11201), OAuth token renewal (#10507), failover restore, CUA restart & secret redaction.',
+    stars: '33.9k ★',
+    badge: '14 PRs merged',
+    url: 'https://github.com/milind-soni/OpenMausBot/pull/11356',
+    desc: 'IPv6/metadata SSRF guards (#11353, #11354, #11356), pictures spawn fix (#11274), MCP tool budget protection (#11202), OAuth renewal (#10507), failover restore & secret redaction.',
     category: 'AI Agents & Security',
-    date: 'Dec 2026',
+    date: 'Jan 2027',
   },
   {
     repo: 'StarTrail-org/LEANN',
@@ -313,15 +313,15 @@ export const OSS: OssContribution[] = [
   {
     repo: 'bear/parsedatetime',
     stars: '713 ★',
-    badge: '2 PRs merged',
-    url: 'https://github.com/bear/parsedatetime/pull/387',
-    desc: 'Fixed numeric week-modifier off-by-one (#387) and signed numeric year offsets (#386).',
+    badge: '3 PRs merged',
+    url: 'https://github.com/bear/parsedatetime/pull/605',
+    desc: 'Fixed quadratic whitespace backtracking (#605), numeric week-modifier off-by-one (#387), and signed year offsets (#386).',
     category: 'Date Parsing',
     date: 'Dec 2026',
   },
   {
     repo: 'cedya77/aiometadata',
-    stars: '616 ★',
+    stars: '621 ★',
     badge: 'PR #1003',
     url: 'https://github.com/cedya77/aiometadata/pull/1003',
     desc: 'fix(jellyfin) — kept unreleased watchlist films in upcoming metadata responses.',
@@ -340,20 +340,20 @@ export const OSS: OssContribution[] = [
   {
     repo: 'Siddhant-K-code/agent-trace',
     stars: '322 ★',
-    badge: '4 PRs merged',
-    url: 'https://github.com/Siddhant-K-code/agent-trace/pull/880',
-    desc: 'Added SendGrid, Vault (hvs/hvb/hvr) & AWS ASIA* secret redaction + absolute URI path matching.',
+    badge: '7 PRs merged',
+    url: 'https://github.com/Siddhant-K-code/agent-trace/pull/1076',
+    desc: 'UTC ISO & duration validation (#1076, #1077, #1078) + SendGrid, Vault & AWS ASIA* secret redaction and URI path matching.',
     category: 'AI Security',
-    date: 'Dec 2026',
+    date: 'Jan 2027',
   },
   {
     repo: 'NickMonrad/kernel-ai-assistant',
     stars: '40 ★',
-    badge: 'PR #3154',
-    url: 'https://github.com/NickMonrad/kernel-ai-assistant/pull/3154',
-    desc: 'fix(memory) — excluded untitled chats from title search (#3151).',
+    badge: '3 PRs merged',
+    url: 'https://github.com/NickMonrad/kernel-ai-assistant/pull/3355',
+    desc: 'Stripped leaked [System:] tags (#3355), accepted reminder alias keys (#3353), and excluded untitled chats from search (#3154).',
     category: 'Memory & Search',
-    date: 'Dec 2026',
+    date: 'Jan 2027',
   },
 ];
 
